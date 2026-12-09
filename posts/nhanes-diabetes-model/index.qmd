@@ -1,0 +1,72 @@
+---
+title: "An 84% accurate diabetes model that missed most people with diabetes"
+description: "Predicting diabetes from a routine check up, without the tests that diagnose it. The accuracy looked great. Then I counted who it caught."
+date: "2026-08-11"
+categories: [public health, diabetes]
+image: caught_missed.png
+---
+
+Diabetes is diagnosed with a blood test, usually HbA1c or fasting glucose. But someone has to decide who gets the test first. In a routine visit, a doctor already has a few things on the table: age, weight, waist, blood pressure. So my question was: **using only what a routine check up gives you, without the tests that diagnose diabetes, can a simple model point to the people who should be tested?**
+
+## The data
+
+NHANES is a large US health survey run by the CDC. Every cycle, thousands of people answer a questionnaire, get a physical exam and give a blood sample. I used the 2017 to 2018 cycle and kept adults (18 and over) who answered yes or no when asked whether a doctor had ever told them they have diabetes. That left 5,678 people, of whom 878 (15.5%) said yes.
+
+The model got nine things about each person: age, sex, education, household income, BMI, waist circumference, systolic and diastolic blood pressure, and total cholesterol. No HbA1c, no glucose.
+
+I used logistic regression, trained it on 80% of the people and tested it on the other 20%: 1,136 people, 176 of them with diabetes.
+
+## 84% accurate, and almost useless
+
+The first model was 84.2% accurate. That sounds good until you notice that 84.5% of the people in the test set don't have diabetes. A "model" that says "no diabetes" to everyone would be 84.5% accurate, slightly better than mine.
+
+So I counted what matters for a screening tool: of the 176 people with diabetes, how many did it flag?
+
+![People with diabetes in the test set, caught and missed by each model](caught_missed.png)
+
+**26.** It missed 150.
+
+This happens a lot with imbalanced data. When only 1 in 7 people has the condition, the easiest way for a model to be right is to say "no" almost every time. Accuracy rewards that.
+
+The model hadn't failed to learn, though. Another measure, AUC, was 0.80: if you pick one person with diabetes and one without, the model gives the higher risk score to the person with diabetes 80% of the time. It was ranking people reasonably well. It was just too cautious to call anyone a case.
+
+## Making it care about the minority
+
+The fix was to tell the model that a missed case counts more than a false alarm, by weighting the two groups so they count equally during training. Same data, same nine variables.
+
+The new model caught **131 of the 176**, five times as many as before, and the AUC barely moved (0.798).
+
+It's not free. The new model flagged 423 people, and 292 of them had never been diagnosed with diabetes. Only about 1 in 3 people it flags has a diagnosis.
+
+Whether that's a good trade depends on what happens next. If being flagged means a cheap, routine blood test, then sending 292 people without a diagnosis for a test to find 131 who need treatment is a reasonable deal, and missing someone with diabetes costs far more: years of high blood sugar damaging eyes, kidneys and nerves before anyone notices. If being flagged meant something expensive or invasive, the answer would be different. That decision isn't in the model. It's a clinical one.
+
+## What predicts it
+
+Logistic regression also tells you how much each variable matters. In the first model, with all variables measured on the same scale (one standard deviation), the odds ratios were:
+
+![What predicts diabetes in the model. Odds ratios above 1 raise the risk, below 1 lower it](odds_ratios.png)
+
+- **Age** is by far the strongest: one standard deviation older nearly triples the odds.
+- **Waist circumference beats BMI** (1.51 against 1.19), even with both in the model together. That fits what we know about fat around the abdomen and insulin resistance: where the fat is matters more than the total weight.
+- **Education** points the other way (0.84): more education, slightly lower odds.
+- Blood pressure, sex and income add very little once age and waist are known.
+
+One result looks backwards: **higher total cholesterol goes with lower odds of diabetes.** Two explanations are possible, and this data can't separate them. Total cholesterol includes HDL, the "good" cholesterol, which is linked to lower diabetes risk. And many people who already know they have diabetes take statins, which lower cholesterol. If that's the reason, the model is seeing the treatment, not the cause.
+
+## What the data can't tell
+
+That last point goes beyond cholesterol. The outcome here is a **diagnosis people remember**, not a blood test. Two things follow:
+
+- People with diabetes who haven't been diagnosed yet are counted as "no". They are exactly the people a screening tool is for, and the model never learned from them as cases. Some of the 292 "false alarms" above may be people like this.
+- People who were diagnosed years ago may have changed since: lost weight, started medication, changed their diet. The model sees them after the diagnosis, not before.
+
+So this is a model of who has been diagnosed, built from measurements taken afterwards. A real screening tool would use the NHANES blood tests to define who has diabetes, including the undiagnosed, and would weight the results to represent the US population, as NHANES is designed to be used. Those are the next steps if I come back to it.
+
+## What I took from it
+
+Two things I'll carry into every project with a rare outcome:
+
+1. **Accuracy is the wrong first number** when one group is much bigger than the other. Start with how many of the cases you actually catch.
+2. **The threshold is a clinical decision, not a technical one.** The model gives a risk score. Where you draw the line depends on what a false alarm and a missed case cost, and that's a question for the people who will use it.
+
+The notebook is on [GitHub](https://github.com/Nade94/data-analytics-portfolio-projects/tree/main/NHANES%20study).

@@ -1,0 +1,30 @@
+project:
+  type: website
+  output-dir: docs
+  resources:
+    - .nojekyll
+
+website:
+  description: "Nade Cvetanovska, data analyst with veterinary domain expertise. Analyses of public health, clinical and animal data."
+  site-url: https://nade94.github.io
+  title: "Nade Cvetanovska"
+  navbar:
+    right:
+      - text: Blog
+        href: blog.qmd
+      - text: Projects
+        href: projects.qmd
+      - about.qmd
+      - icon: github
+        href: https://github.com/Nade94
+      - icon: linkedin
+        href: https://www.linkedin.com/in/nade-cvetanovska
+format:
+  html:
+    theme:
+      - lux
+      - brand
+    css: styles.css
+
+
+

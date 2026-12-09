@@ -1,0 +1,56 @@
+---
+title: "The errors in vet records that only a vet would catch"
+description: "A pyometra in a male dog passes every standard data check. A practice dataset with 9 kinds of planted errors, and the 6 that need a vet to find."
+date: "2026-07-17"
+categories: [animal health, data quality]
+image: errors_by_check.png
+---
+
+Picture a row in a clinic's database: a male Beagle, 6 years old, 10 kg, diagnosis pyometra. Nothing is missing. The sex is a valid value, the diagnosis is a valid value, the weight is normal for a Beagle. Every standard check passes.
+
+And any vet reading it would stop. Pyometra is an infection of the uterus. A male dog doesn't have one.
+
+That's the idea behind this project. The usual cleaning steps (missing values, duplicates, outliers, wrong formats) catch errors in the shape of the data. They can't catch a record that is perfectly shaped and medically impossible. For that you need to know the medicine.
+
+## A dataset made for practice
+
+Real clinic records are private, so I built a practice dataset instead: 15,000 visits for dogs and cats in 2023 and 2024, across 6 dog breeds and 5 cat breeds. How often each diagnosis appears comes from published figures from VetCompass UK and SAVSNET, two UK projects that collect records from vet practices, with breed predispositions added on top (BOAS in French Bulldogs, heart disease in British Shorthairs, and so on).
+
+Then I planted errors in about 6.5% of the records, 9 kinds in total, the way they could end up in a real practice system: a typo in the weight, the wrong item picked from a dropdown, a field left empty. The job was to find them again.
+
+## What any analyst would catch
+
+Three of the nine are general, and any data cleaning routine finds them:
+
+- **Missing diagnosis, treatment or outcome:** 108 records.
+- **Visit dates outside 2023 to 2024**, some of them in the future: 108 records.
+- **Breed names written in different ways:** "Labrador" next to "Labrador Retriever", plus "GSD", "Yorkie", "DSH" and "British SH". These weren't deleted, just renamed, so each breed counts as one group. Otherwise a chart by breed would show the Labrador twice.
+
+## What needs a vet
+
+The other six only look wrong if you know the animals:
+
+- **Ages:** a dog older than 20 or a cat older than 25. The numbers themselves look harmless; you have to know how long dogs and cats live.
+- **Weights:** a 0.3 kg Maine Coon, a 100 kg dog.
+- **BOAS in a Labrador.** Brachycephalic obstructive airway syndrome comes from a short skull. In this data only French Bulldogs have one, so BOAS in a Labrador, a German Shepherd or a Beagle doesn't fit.
+- **FLUTD in a dog.** Feline lower urinary tract disease is, as the name says, feline.
+- **Insulin for a fracture.** Insulin glargine treats diabetes, not broken bones. Both fields are valid on their own; only together are they wrong.
+- **Pyometra in males and spayed females.** No uterus, no pyometra.
+
+![Records removed by each check](errors_by_check.png)
+
+Six of the eight checks that removed records needed veterinary knowledge, and they account for 579 of the 795 records removed. In total, 14,205 records (95%) were left for the analysis.
+
+## Why this matters beyond one dataset
+
+Every one of those six errors would sail through a general cleaning script. The columns have the right type, the values come from the right lists, nothing is blank. The error is in the meaning, and the meaning lives in the clinic, not in the database.
+
+That's true well beyond vet practices. Clinical trials, disease registries and hospital records all have their own version: a pregnancy recorded for a male patient, a drug that doesn't match the diagnosis, a lab value that's possible in general but not for that patient. Someone has to know what is medically plausible and turn it into a rule the code can check.
+
+In a real dataset I'd also keep one step that a practice set doesn't need: before deleting, flag the record and ask whoever entered it. Some unlikely records turn out to be true, and in clinical data the person who saw the animal is the only one who can say.
+
+## A quick look at the clean data
+
+Once the errors were out, the data looked the way first opinion practice looks. Dental disease was the most common reason for a visit in both dogs and cats, as in VetCompass. Each breed showed its known problems: respiratory disease in French Bulldogs, musculoskeletal problems in German Shepherds, urinary disease in Persians. That's not a discovery, since I built the dataset from those figures, but it's a good sign that the cleaning removed the noise and kept the signal.
+
+The notebook, the dataset and how I generated it are on [GitHub](https://github.com/Nade94/data-analytics-portfolio-projects/tree/main/veterinary%20-%20project).

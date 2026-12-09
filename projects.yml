@@ -1,0 +1,17 @@
+- title: "Barcelona Clinical Trials"
+  subtitle: "In progress"
+  description: "Which hospitals in Barcelona run clinical trials, which companies are behind them, and where are new trials about to start? Built from the official Spanish and EU trial registers."
+  image: images/projects/atlas.png
+  path: https://github.com/Nade94/barcelona-clinical-trials
+- title: "African swine fever and wild boar road collisions"
+  description: "After African swine fever reached wild boar near Collserola, did road collisions drop in the outbreak zone? They fell more than in normal years: a signal, not proof."
+  image: images/projects/asf.png
+  path: https://github.com/Nade94/asf-wild-boar-collisions
+- title: "Veterinary Clinical Intelligence"
+  description: "Dog and cat clinical records with errors that only veterinary knowledge catches: impossible ages, a diagnosis that doesn't fit the breed or the animal's sex."
+  image: images/projects/vet.png
+  path: https://github.com/Nade94/data-analytics-portfolio-projects/tree/main/veterinary%20-%20project
+- title: "Predicting diabetes risk from NHANES"
+  description: "Can a routine check up, without the tests that diagnose diabetes, point to who should be tested? A model on US adults."
+  image: images/projects/nhanes.png
+  path: https://github.com/Nade94/data-analytics-portfolio-projects/tree/main/NHANES%20study

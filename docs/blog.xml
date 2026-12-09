@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss  xmlns:atom="http://www.w3.org/2005/Atom" 
+      xmlns:media="http://search.yahoo.com/mrss/" 
+      xmlns:content="http://purl.org/rss/1.0/modules/content/" 
+      xmlns:dc="http://purl.org/dc/elements/1.1/" 
+      version="2.0">
+<channel>
+<title>Nade Cvetanovska</title>
+<link>https://nade94.github.io/blog.html</link>
+<atom:link href="https://nade94.github.io/blog.xml" rel="self" type="application/rss+xml"/>
+<description>Nade Cvetanovska, data analyst with veterinary domain expertise. Analyses of public health, clinical and animal data.</description>
+<generator>quarto-1.11.9</generator>
+<lastBuildDate>Tue, 08 Dec 2026 23:00:00 GMT</lastBuildDate>
+<item>
+  <title>Did African swine fever take wild boar off the roads around Barcelona?</title>
+  <link>https://nade94.github.io/posts/asf-wild-boar-collisions/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<p>On 28 November 2025, wild boar found dead near Collserola tested positive for African swine fever. It was the first time in Spain in about thirty years. What followed was fast: an infected zone around the first cases, a wider surveillance zone around that, culling, fencing, and in March 2026 the closure of Collserola park itself.</p>
+<p>ASF doesn’t infect people. For pigs, wild or farmed, there is no vaccine and most infected animals die, and Catalonia has one of the biggest pig sectors in Europe. So the response is about keeping the virus in the wild boar and away from the farms, and that means fewer wild boar.</p>
+<p>As a vet, I knew the logic of the response. What I wanted to know was whether any of it showed up somewhere you could measure. Wild boar and cars meet a lot in Catalonia, and the Mossos d’Esquadra record every collision with a wild animal they attend. So my question was simple: <strong>after the outbreak, did collisions with wild boar drop in the affected area, compared with the rest of Catalonia?</strong></p>
+<section id="the-data" class="level2">
+<h2 class="anchored" data-anchor-id="the-data">The data</h2>
+<p>The collisions are public on Transparència Catalunya: 31,003 collisions with wild animals from 2021 to September 2026, and 19,929 of them involve wild boar. Every row has a date, a municipality and the animal.</p>
+<p>My first chart was all of Catalonia, month by month.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://nade94.github.io/posts/asf-wild-boar-collisions/boar_monthly_catalonia.png" class="img-fluid figure-img"></p>
+<figcaption>Wild boar road collisions in Catalonia, September 2021 to September 2026</figcaption>
+</figure>
+</div>
+<p>Across Catalonia as a whole, there was no drop. January to September 2026 had 2,357 boar collisions, right in the middle of the same months in 2022 to 2025 (2,290 to 2,415). The seasonal pattern is the same every year: quieter in winter and spring, a peak in autumn, when it’s mating season, hunting season and young boar leave their groups.</p>
+<p>That wasn’t a surprise, though. The outbreak zone is a small corner of Catalonia, so a drop there would barely move the total. I had to look at the zone on its own.</p>
+</section>
+<section id="the-outbreak-zone-against-the-rest" class="level2">
+<h2 class="anchored" data-anchor-id="the-outbreak-zone-against-the-rest">The outbreak zone against the rest</h2>
+<p>I built the zone from the official list: 91 municipalities, split into a <strong>core</strong> (the 12 municipalities in the infected area, a 6 km radius around the first cases) and a <strong>ring</strong> (the other 79, the surveillance zone). Everything else is the rest of Catalonia.</p>
+<p>Then I compared January to September 2026 with the same months in 2022 to 2025.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://nade94.github.io/posts/asf-wild-boar-collisions/zone_change.png" class="img-fluid figure-img"></p>
+<figcaption>Change in wild boar road collisions, January to September 2026 against the 2022 to 2025 average</figcaption>
+</figure>
+</div>
+<ul>
+<li><strong>Core:</strong> down 43%</li>
+<li><strong>Ring:</strong> down 12%</li>
+<li><strong>Rest of Catalonia:</strong> up 2%</li>
+</ul>
+<p>The pattern goes the way you’d expect if the response was the cause: the biggest drop where culling and fencing were most intense, a smaller one around it, and nothing elsewhere. Anything that affects all of Catalonia, like the weather or a change in how the Mossos record collisions, would have lowered the rest too.</p>
+</section>
+<section id="is-that-more-than-normal" class="level2">
+<h2 class="anchored" data-anchor-id="is-that-more-than-normal">Is that more than normal?</h2>
+<p>This is the part I almost skipped, and the part that mattered most.</p>
+<p>The core is small. It has about 8 boar collisions a month, so the numbers jump around every year anyway. Before believing a 43% drop, I checked how much the core changes in a normal year. Comparing each year with the one before (January to September):</p>
+<ul>
+<li>2022 to 2023: −21%</li>
+<li>2023 to 2024: +40%</li>
+<li>2024 to 2025: +8%</li>
+<li><strong>2025 to 2026: −51%</strong></li>
+</ul>
+<p>The −51% is bigger than the 43% above because 2025 was a busy year in the core. Either way, the 2026 drop is bigger than any change in a normal year, up or down, but only slightly. The core went from 80 collisions in 2025 to 39 in 2026. With just 9 more (48 instead of 39), the drop would have been 40%, no bigger than the normal swing from 2023 to 2024. That’s a thin margin.</p>
+<p>The monthly view helps a bit. From July to September 2026 the core had 10 collisions, against 19 to 28 in the same months of 2022 to 2025.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://nade94.github.io/posts/asf-wild-boar-collisions/zone_monthly.png" class="img-fluid figure-img"></p>
+<figcaption>Monthly wild boar road collisions by zone, September 2021 to September 2026</figcaption>
+</figure>
+</div>
+<p>Something I learned the hard way: when I first ran this with data up to June, the drop was 38% and it sat inside the normal range. Three more months moved it just outside. A big percentage on its own isn’t an answer. It needs to be checked against how much the number moves when nothing is happening.</p>
+</section>
+<section id="what-the-data-cant-tell" class="level2">
+<h2 class="anchored" data-anchor-id="what-the-data-cant-tell">What the data can’t tell</h2>
+<p>Two things can explain fewer collisions, and this data can’t separate them:</p>
+<ol type="1">
+<li><strong>Fewer boar.</strong> Culling removed animals from the zone.</li>
+<li><strong>Fewer people driving there.</strong> Collserola closed in March 2026, so there was less traffic on some roads.</li>
+</ol>
+<p>There’s also a third effect that would push the other way. Some boar around Barcelona are used to people feeding them. With the park closed and the food gone, they might wander further into neighbourhoods and cross more roads. If that happened, the real effect of the culling would be even bigger than what I measured.</p>
+</section>
+<section id="so-did-it" class="level2">
+<h2 class="anchored" data-anchor-id="so-did-it">So, did it?</h2>
+<p>Probably, but the evidence is thin. Collisions in the core dropped by about half in 2026, slightly more than in any normal year, while the rest of Catalonia stayed flat. That points to something local, and the ASF response is the obvious candidate. But with so few collisions, I’d call it a signal, not proof.</p>
+<p>The real test comes when the data covers October to December 2026, the months when collisions peak. If the core stays low through its busiest season, the signal gets much stronger. I’ll rerun it then and update this post.</p>
+</section>
+<section id="notes-on-the-data" class="level2">
+<h2 class="anchored" data-anchor-id="notes-on-the-data">Notes on the data</h2>
+<p>A few things that would have given me wrong numbers if I hadn’t caught them:</p>
+<ul>
+<li><strong>The API returns only 1,000 rows by default.</strong> I set a higher limit, and in November the dataset grew past it, silently dropping the newest months. Now the notebook stops if the limit is ever reached.</li>
+<li><strong>2021 isn’t comparable before September.</strong> Boar collisions jump from under 60 a month to over 300 in September 2021, which looks like a change in recording, not in boar. I start in September 2021 and use 2022 to 2025 as normal years.</li>
+<li><strong>Municipality names vary, codes don’t.</strong> El Prat de Llobregat appears with two spellings, so I matched the zone on the municipality code.</li>
+</ul>
+<p>The full analysis, the zone list and the code are on <a href="https://github.com/Nade94/asf-wild-boar-collisions">GitHub</a>.</p>
+
+
+</section>
+
+ ]]></description>
+  <category>animal health</category>
+  <category>Catalonia</category>
+  <guid>https://nade94.github.io/posts/asf-wild-boar-collisions/</guid>
+  <pubDate>Tue, 08 Dec 2026 23:00:00 GMT</pubDate>
+  <media:content url="https://nade94.github.io/posts/asf-wild-boar-collisions/zone_change.png" medium="image" type="image/png" height="50" width="144"/>
+</item>
+<item>
+  <title>An 84% accurate diabetes model that missed most people with diabetes</title>
+  <link>https://nade94.github.io/posts/nhanes-diabetes-model/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<p>Diabetes is diagnosed with a blood test, usually HbA1c or fasting glucose. But someone has to decide who gets the test first. In a routine visit, a doctor already has a few things on the table: age, weight, waist, blood pressure. So my question was: <strong>using only what a routine check up gives you, without the tests that diagnose diabetes, can a simple model point to the people who should be tested?</strong></p>
+<section id="the-data" class="level2">
+<h2 class="anchored" data-anchor-id="the-data">The data</h2>
+<p>NHANES is a large US health survey run by the CDC. Every cycle, thousands of people answer a questionnaire, get a physical exam and give a blood sample. I used the 2017 to 2018 cycle and kept adults (18 and over) who answered yes or no when asked whether a doctor had ever told them they have diabetes. That left 5,678 people, of whom 878 (15.5%) said yes.</p>
+<p>The model got nine things about each person: age, sex, education, household income, BMI, waist circumference, systolic and diastolic blood pressure, and total cholesterol. No HbA1c, no glucose.</p>
+<p>I used logistic regression, trained it on 80% of the people and tested it on the other 20%: 1,136 people, 176 of them with diabetes.</p>
+</section>
+<section id="accurate-and-almost-useless" class="level2">
+<h2 class="anchored" data-anchor-id="accurate-and-almost-useless">84% accurate, and almost useless</h2>
+<p>The first model was 84.2% accurate. That sounds good until you notice that 84.5% of the people in the test set don’t have diabetes. A “model” that says “no diabetes” to everyone would be 84.5% accurate, slightly better than mine.</p>
+<p>So I counted what matters for a screening tool: of the 176 people with diabetes, how many did it flag?</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://nade94.github.io/posts/nhanes-diabetes-model/caught_missed.png" class="img-fluid figure-img"></p>
+<figcaption>People with diabetes in the test set, caught and missed by each model</figcaption>
+</figure>
+</div>
+<p><strong>26.</strong> It missed 150.</p>
+<p>This happens a lot with imbalanced data. When only 1 in 7 people has the condition, the easiest way for a model to be right is to say “no” almost every time. Accuracy rewards that.</p>
+<p>The model hadn’t failed to learn, though. Another measure, AUC, was 0.80: if you pick one person with diabetes and one without, the model gives the higher risk score to the person with diabetes 80% of the time. It was ranking people reasonably well. It was just too cautious to call anyone a case.</p>
+</section>
+<section id="making-it-care-about-the-minority" class="level2">
+<h2 class="anchored" data-anchor-id="making-it-care-about-the-minority">Making it care about the minority</h2>
+<p>The fix was to tell the model that a missed case counts more than a false alarm, by weighting the two groups so they count equally during training. Same data, same nine variables.</p>
+<p>The new model caught <strong>131 of the 176</strong>, five times as many as before, and the AUC barely moved (0.798).</p>
+<p>It’s not free. The new model flagged 423 people, and 292 of them had never been diagnosed with diabetes. Only about 1 in 3 people it flags has a diagnosis.</p>
+<p>Whether that’s a good trade depends on what happens next. If being flagged means a cheap, routine blood test, then sending 292 people without a diagnosis for a test to find 131 who need treatment is a reasonable deal, and missing someone with diabetes costs far more: years of high blood sugar damaging eyes, kidneys and nerves before anyone notices. If being flagged meant something expensive or invasive, the answer would be different. That decision isn’t in the model. It’s a clinical one.</p>
+</section>
+<section id="what-predicts-it" class="level2">
+<h2 class="anchored" data-anchor-id="what-predicts-it">What predicts it</h2>
+<p>Logistic regression also tells you how much each variable matters. In the first model, with all variables measured on the same scale (one standard deviation), the odds ratios were:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://nade94.github.io/posts/nhanes-diabetes-model/odds_ratios.png" class="img-fluid figure-img"></p>
+<figcaption>What predicts diabetes in the model. Odds ratios above 1 raise the risk, below 1 lower it</figcaption>
+</figure>
+</div>
+<ul>
+<li><strong>Age</strong> is by far the strongest: one standard deviation older nearly triples the odds.</li>
+<li><strong>Waist circumference beats BMI</strong> (1.51 against 1.19), even with both in the model together. That fits what we know about fat around the abdomen and insulin resistance: where the fat is matters more than the total weight.</li>
+<li><strong>Education</strong> points the other way (0.84): more education, slightly lower odds.</li>
+<li>Blood pressure, sex and income add very little once age and waist are known.</li>
+</ul>
+<p>One result looks backwards: <strong>higher total cholesterol goes with lower odds of diabetes.</strong> Two explanations are possible, and this data can’t separate them. Total cholesterol includes HDL, the “good” cholesterol, which is linked to lower diabetes risk. And many people who already know they have diabetes take statins, which lower cholesterol. If that’s the reason, the model is seeing the treatment, not the cause.</p>
+</section>
+<section id="what-the-data-cant-tell" class="level2">
+<h2 class="anchored" data-anchor-id="what-the-data-cant-tell">What the data can’t tell</h2>
+<p>That last point goes beyond cholesterol. The outcome here is a <strong>diagnosis people remember</strong>, not a blood test. Two things follow:</p>
+<ul>
+<li>People with diabetes who haven’t been diagnosed yet are counted as “no”. They are exactly the people a screening tool is for, and the model never learned from them as cases. Some of the 292 “false alarms” above may be people like this.</li>
+<li>People who were diagnosed years ago may have changed since: lost weight, started medication, changed their diet. The model sees them after the diagnosis, not before.</li>
+</ul>
+<p>So this is a model of who has been diagnosed, built from measurements taken afterwards. A real screening tool would use the NHANES blood tests to define who has diabetes, including the undiagnosed, and would weight the results to represent the US population, as NHANES is designed to be used. Those are the next steps if I come back to it.</p>
+</section>
+<section id="what-i-took-from-it" class="level2">
+<h2 class="anchored" data-anchor-id="what-i-took-from-it">What I took from it</h2>
+<p>Two things I’ll carry into every project with a rare outcome:</p>
+<ol type="1">
+<li><strong>Accuracy is the wrong first number</strong> when one group is much bigger than the other. Start with how many of the cases you actually catch.</li>
+<li><strong>The threshold is a clinical decision, not a technical one.</strong> The model gives a risk score. Where you draw the line depends on what a false alarm and a missed case cost, and that’s a question for the people who will use it.</li>
+</ol>
+<p>The notebook is on <a href="https://github.com/Nade94/data-analytics-portfolio-projects/tree/main/NHANES%20study">GitHub</a>.</p>
+
+
+</section>
+
+ ]]></description>
+  <category>public health</category>
+  <category>diabetes</category>
+  <guid>https://nade94.github.io/posts/nhanes-diabetes-model/</guid>
+  <pubDate>Mon, 10 Aug 2026 22:00:00 GMT</pubDate>
+  <media:content url="https://nade94.github.io/posts/nhanes-diabetes-model/caught_missed.png" medium="image" type="image/png" height="51" width="144"/>
+</item>
+<item>
+  <title>The errors in vet records that only a vet would catch</title>
+  <link>https://nade94.github.io/posts/vet-records-errors/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<p>Picture a row in a clinic’s database: a male Beagle, 6 years old, 10 kg, diagnosis pyometra. Nothing is missing. The sex is a valid value, the diagnosis is a valid value, the weight is normal for a Beagle. Every standard check passes.</p>
+<p>And any vet reading it would stop. Pyometra is an infection of the uterus. A male dog doesn’t have one.</p>
+<p>That’s the idea behind this project. The usual cleaning steps (missing values, duplicates, outliers, wrong formats) catch errors in the shape of the data. They can’t catch a record that is perfectly shaped and medically impossible. For that you need to know the medicine.</p>
+<section id="a-dataset-made-for-practice" class="level2">
+<h2 class="anchored" data-anchor-id="a-dataset-made-for-practice">A dataset made for practice</h2>
+<p>Real clinic records are private, so I built a practice dataset instead: 15,000 visits for dogs and cats in 2023 and 2024, across 6 dog breeds and 5 cat breeds. How often each diagnosis appears comes from published figures from VetCompass UK and SAVSNET, two UK projects that collect records from vet practices, with breed predispositions added on top (BOAS in French Bulldogs, heart disease in British Shorthairs, and so on).</p>
+<p>Then I planted errors in about 6.5% of the records, 9 kinds in total, the way they could end up in a real practice system: a typo in the weight, the wrong item picked from a dropdown, a field left empty. The job was to find them again.</p>
+</section>
+<section id="what-any-analyst-would-catch" class="level2">
+<h2 class="anchored" data-anchor-id="what-any-analyst-would-catch">What any analyst would catch</h2>
+<p>Three of the nine are general, and any data cleaning routine finds them:</p>
+<ul>
+<li><strong>Missing diagnosis, treatment or outcome:</strong> 108 records.</li>
+<li><strong>Visit dates outside 2023 to 2024</strong>, some of them in the future: 108 records.</li>
+<li><strong>Breed names written in different ways:</strong> “Labrador” next to “Labrador Retriever”, plus “GSD”, “Yorkie”, “DSH” and “British SH”. These weren’t deleted, just renamed, so each breed counts as one group. Otherwise a chart by breed would show the Labrador twice.</li>
+</ul>
+</section>
+<section id="what-needs-a-vet" class="level2">
+<h2 class="anchored" data-anchor-id="what-needs-a-vet">What needs a vet</h2>
+<p>The other six only look wrong if you know the animals:</p>
+<ul>
+<li><strong>Ages:</strong> a dog older than 20 or a cat older than 25. The numbers themselves look harmless; you have to know how long dogs and cats live.</li>
+<li><strong>Weights:</strong> a 0.3 kg Maine Coon, a 100 kg dog.</li>
+<li><strong>BOAS in a Labrador.</strong> Brachycephalic obstructive airway syndrome comes from a short skull. In this data only French Bulldogs have one, so BOAS in a Labrador, a German Shepherd or a Beagle doesn’t fit.</li>
+<li><strong>FLUTD in a dog.</strong> Feline lower urinary tract disease is, as the name says, feline.</li>
+<li><strong>Insulin for a fracture.</strong> Insulin glargine treats diabetes, not broken bones. Both fields are valid on their own; only together are they wrong.</li>
+<li><strong>Pyometra in males and spayed females.</strong> No uterus, no pyometra.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://nade94.github.io/posts/vet-records-errors/errors_by_check.png" class="img-fluid figure-img"></p>
+<figcaption>Records removed by each check</figcaption>
+</figure>
+</div>
+<p>Six of the eight checks that removed records needed veterinary knowledge, and they account for 579 of the 795 records removed. In total, 14,205 records (95%) were left for the analysis.</p>
+</section>
+<section id="why-this-matters-beyond-one-dataset" class="level2">
+<h2 class="anchored" data-anchor-id="why-this-matters-beyond-one-dataset">Why this matters beyond one dataset</h2>
+<p>Every one of those six errors would sail through a general cleaning script. The columns have the right type, the values come from the right lists, nothing is blank. The error is in the meaning, and the meaning lives in the clinic, not in the database.</p>
+<p>That’s true well beyond vet practices. Clinical trials, disease registries and hospital records all have their own version: a pregnancy recorded for a male patient, a drug that doesn’t match the diagnosis, a lab value that’s possible in general but not for that patient. Someone has to know what is medically plausible and turn it into a rule the code can check.</p>
+<p>In a real dataset I’d also keep one step that a practice set doesn’t need: before deleting, flag the record and ask whoever entered it. Some unlikely records turn out to be true, and in clinical data the person who saw the animal is the only one who can say.</p>
+</section>
+<section id="a-quick-look-at-the-clean-data" class="level2">
+<h2 class="anchored" data-anchor-id="a-quick-look-at-the-clean-data">A quick look at the clean data</h2>
+<p>Once the errors were out, the data looked the way first opinion practice looks. Dental disease was the most common reason for a visit in both dogs and cats, as in VetCompass. Each breed showed its known problems: respiratory disease in French Bulldogs, musculoskeletal problems in German Shepherds, urinary disease in Persians. That’s not a discovery, since I built the dataset from those figures, but it’s a good sign that the cleaning removed the noise and kept the signal.</p>
+<p>The notebook, the dataset and how I generated it are on <a href="https://github.com/Nade94/data-analytics-portfolio-projects/tree/main/veterinary%20-%20project">GitHub</a>.</p>
+
+
+</section>
+
+ ]]></description>
+  <category>animal health</category>
+  <category>data quality</category>
+  <guid>https://nade94.github.io/posts/vet-records-errors/</guid>
+  <pubDate>Thu, 16 Jul 2026 22:00:00 GMT</pubDate>
+  <media:content url="https://nade94.github.io/posts/vet-records-errors/errors_by_check.png" medium="image" type="image/png" height="75" width="144"/>
+</item>
+</channel>
+</rss>

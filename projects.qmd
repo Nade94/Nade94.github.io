@@ -1,0 +1,15 @@
+---
+title: "Projects"
+title-block-banner: true
+page-layout: full
+listing:
+  contents: projects.yml
+  type: grid
+  grid-columns: 2
+  image-height: 220px
+  fields: [image, title, subtitle, description]
+  sort: false
+  max-description-length: 400
+---
+
+My code lives on [GitHub](https://github.com/Nade94). Click a card to open the project.

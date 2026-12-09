@@ -1,0 +1,22 @@
+[
+  {
+    "listing": "/blog.html",
+    "items": [
+      "/posts/asf-wild-boar-collisions/index.html",
+      "/posts/nhanes-diabetes-model/index.html",
+      "/posts/vet-records-errors/index.html"
+    ]
+  },
+  {
+    "listing": "/index.html",
+    "items": [
+      "/posts/asf-wild-boar-collisions/index.html",
+      "/posts/nhanes-diabetes-model/index.html",
+      "/posts/vet-records-errors/index.html"
+    ]
+  },
+  {
+    "listing": "/projects.html",
+    "items": []
+  }
+]

@@ -1,0 +1,83 @@
+---
+title: "Did African swine fever take wild boar off the roads around Barcelona?"
+description: "Collisions with wild boar fell by almost half in the outbreak zone in 2026, while the rest of Catalonia stayed flat. A signal, not proof."
+date: "2026-12-09"
+categories: [animal health, Catalonia]
+image: zone_change.png
+---
+
+On 28 November 2025, wild boar found dead near Collserola tested positive for African swine fever. It was the first time in Spain in about thirty years. What followed was fast: an infected zone around the first cases, a wider surveillance zone around that, culling, fencing, and in March 2026 the closure of Collserola park itself.
+
+ASF doesn't infect people. For pigs, wild or farmed, there is no vaccine and most infected animals die, and Catalonia has one of the biggest pig sectors in Europe. So the response is about keeping the virus in the wild boar and away from the farms, and that means fewer wild boar.
+
+As a vet, I knew the logic of the response. What I wanted to know was whether any of it showed up somewhere you could measure. Wild boar and cars meet a lot in Catalonia, and the Mossos d'Esquadra record every collision with a wild animal they attend. So my question was simple: **after the outbreak, did collisions with wild boar drop in the affected area, compared with the rest of Catalonia?**
+
+## The data
+
+The collisions are public on Transparència Catalunya: 31,003 collisions with wild animals from 2021 to September 2026, and 19,929 of them involve wild boar. Every row has a date, a municipality and the animal.
+
+My first chart was all of Catalonia, month by month.
+
+![Wild boar road collisions in Catalonia, September 2021 to September 2026](boar_monthly_catalonia.png)
+
+Across Catalonia as a whole, there was no drop. January to September 2026 had 2,357 boar collisions, right in the middle of the same months in 2022 to 2025 (2,290 to 2,415). The seasonal pattern is the same every year: quieter in winter and spring, a peak in autumn, when it's mating season, hunting season and young boar leave their groups.
+
+That wasn't a surprise, though. The outbreak zone is a small corner of Catalonia, so a drop there would barely move the total. I had to look at the zone on its own.
+
+## The outbreak zone against the rest
+
+I built the zone from the official list: 91 municipalities, split into a **core** (the 12 municipalities in the infected area, a 6 km radius around the first cases) and a **ring** (the other 79, the surveillance zone). Everything else is the rest of Catalonia.
+
+Then I compared January to September 2026 with the same months in 2022 to 2025.
+
+![Change in wild boar road collisions, January to September 2026 against the 2022 to 2025 average](zone_change.png)
+
+- **Core:** down 43%
+- **Ring:** down 12%
+- **Rest of Catalonia:** up 2%
+
+The pattern goes the way you'd expect if the response was the cause: the biggest drop where culling and fencing were most intense, a smaller one around it, and nothing elsewhere. Anything that affects all of Catalonia, like the weather or a change in how the Mossos record collisions, would have lowered the rest too.
+
+## Is that more than normal?
+
+This is the part I almost skipped, and the part that mattered most.
+
+The core is small. It has about 8 boar collisions a month, so the numbers jump around every year anyway. Before believing a 43% drop, I checked how much the core changes in a normal year. Comparing each year with the one before (January to September):
+
+- 2022 to 2023: −21%
+- 2023 to 2024: +40%
+- 2024 to 2025: +8%
+- **2025 to 2026: −51%**
+
+The −51% is bigger than the 43% above because 2025 was a busy year in the core. Either way, the 2026 drop is bigger than any change in a normal year, up or down, but only slightly. The core went from 80 collisions in 2025 to 39 in 2026. With just 9 more (48 instead of 39), the drop would have been 40%, no bigger than the normal swing from 2023 to 2024. That's a thin margin.
+
+The monthly view helps a bit. From July to September 2026 the core had 10 collisions, against 19 to 28 in the same months of 2022 to 2025.
+
+![Monthly wild boar road collisions by zone, September 2021 to September 2026](zone_monthly.png)
+
+Something I learned the hard way: when I first ran this with data up to June, the drop was 38% and it sat inside the normal range. Three more months moved it just outside. A big percentage on its own isn't an answer. It needs to be checked against how much the number moves when nothing is happening.
+
+## What the data can't tell
+
+Two things can explain fewer collisions, and this data can't separate them:
+
+1. **Fewer boar.** Culling removed animals from the zone.
+2. **Fewer people driving there.** Collserola closed in March 2026, so there was less traffic on some roads.
+
+There's also a third effect that would push the other way. Some boar around Barcelona are used to people feeding them. With the park closed and the food gone, they might wander further into neighbourhoods and cross more roads. If that happened, the real effect of the culling would be even bigger than what I measured.
+
+## So, did it?
+
+Probably, but the evidence is thin. Collisions in the core dropped by about half in 2026, slightly more than in any normal year, while the rest of Catalonia stayed flat. That points to something local, and the ASF response is the obvious candidate. But with so few collisions, I'd call it a signal, not proof.
+
+The real test comes when the data covers October to December 2026, the months when collisions peak. If the core stays low through its busiest season, the signal gets much stronger. I'll rerun it then and update this post.
+
+## Notes on the data
+
+A few things that would have given me wrong numbers if I hadn't caught them:
+
+- **The API returns only 1,000 rows by default.** I set a higher limit, and in November the dataset grew past it, silently dropping the newest months. Now the notebook stops if the limit is ever reached.
+- **2021 isn't comparable before September.** Boar collisions jump from under 60 a month to over 300 in September 2021, which looks like a change in recording, not in boar. I start in September 2021 and use 2022 to 2025 as normal years.
+- **Municipality names vary, codes don't.** El Prat de Llobregat appears with two spellings, so I matched the zone on the municipality code.
+
+The full analysis, the zone list and the code are on [GitHub](https://github.com/Nade94/asf-wild-boar-collisions).

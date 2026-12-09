@@ -1,0 +1,8 @@
+/* css styles */
+
+/* Project cards: show the whole chart, not a cropped part */
+.quarto-grid-item img.thumbnail-image {
+  object-fit: contain !important;
+  background-color: #fff;
+  padding: 0.5rem;
+}

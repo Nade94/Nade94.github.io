@@ -1,0 +1,17 @@
+---
+title: "About"
+title-block-banner: true
+image: images/profile-kyoto.jpg
+about:
+  template: trestles
+  image-shape: rounded
+  image-width: 16em
+---
+
+I studied veterinary medicine in Skopje, and stayed on at the faculty for two years in the microbiology and immunology lab. I taught practical classes, isolated viruses and bacteria, and handled the data for a study on oral rabies vaccination of foxes in North Macedonia: the first time data was part of my job. An Erasmus placement first brought me to Barcelona in 2018, at a veterinary emergency hospital in Gavà. I came back, they hired me, and I spent two years there.
+
+Medicine and data turned out to have a lot in common. A lab result, a patient record or a public dataset all ask the same thing of you: does this make sense, and what else could explain it? So I learned to answer those questions with Python and SQL, and now I am a data analyst with veterinary domain expertise.
+
+I'm most interested in health data, human and animal, and in the clinical research happening around me in Barcelona.
+
+If you work with health data, or have a question you think data could answer, I'd be happy to hear from you on [LinkedIn](https://www.linkedin.com/in/nade-cvetanovska).

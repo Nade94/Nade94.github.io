@@ -1,0 +1,25 @@
+---
+title: "Nade Cvetanovska"
+subtitle: "Questions about health, animals and Barcelona, answered with public data"
+title-block-banner: true
+listing:
+  contents: posts
+  sort: "date desc"
+  type: grid
+  grid-columns: 3
+  max-items: 3
+  fields: [image, date, title, description]
+  feed: false
+---
+
+Hi, I'm Nade. I'm a veterinarian, and these days most of my work happens in data rather than in the clinic.
+
+This blog is where I follow my curiosity. Something catches my eye, an outbreak in the news or a number in a report that doesn't look right, and I go looking for data that can answer a question about it. Sometimes the answer is clear. Often the honest answer is "maybe", and I say so.
+
+I write the way I work: the question first, then the messy data, then what I checked and what I'm still unsure about. Years with patients taught me to question a number before trusting it, and that habit runs through every post.
+
+Expect posts about animal and human health, and about the clinical research happening here in Barcelona.
+
+[Read the blog](blog.qmd) · [See my projects](projects.qmd)
+
+## Latest posts
