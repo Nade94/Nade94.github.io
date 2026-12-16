@@ -6,3 +6,27 @@
   background-color: #fff;
   padding: 0.5rem;
 }
+
+/* Accent colour: terracotta */
+:root {
+  --accent: #993C1D;
+  --accent-dark: #712B13;
+  --accent-nav: #D85A30;   /* lighter, readable on the black navbar */
+}
+a, a:visited { color: var(--accent); }
+a:hover { color: var(--accent-dark); }
+
+/* Navbar: coral on hover and on the current page */
+.navbar .nav-link:hover,
+.navbar .nav-link.active { color: var(--accent-nav) !important; }
+
+/* Post and project titles in the listings */
+.quarto-listing .listing-title a,
+.quarto-listing .listing-title,
+.quarto-grid-item .card-title { color: var(--accent); }
+
+/* Category tags */
+.quarto-category { border-color: var(--accent); color: var(--accent); }
+
+/* Category tags on the dark post header: lighter coral, so they stay readable */
+.quarto-title-banner .quarto-category { border-color: #F0997B; color: #F0997B; }
