@@ -14,9 +14,10 @@
   --accent-nav: #D85A30;   /* lighter, readable on the black navbar */
 }
 /* every link except the navbar, which keeps its grey (otherwise visited menu links turn dark terracotta on black) */
-a:not(.nav-link):not(.navbar-brand),
-a:not(.nav-link):not(.navbar-brand):visited { color: var(--accent); }
-a:not(.nav-link):not(.navbar-brand):hover { color: var(--accent-dark); }
+/* :where() keeps this rule as weak as a plain "a", so the template's own colours (listing dates and summaries) still win */
+a:where(:not(.nav-link, .navbar-brand)),
+a:where(:not(.nav-link, .navbar-brand)):visited { color: var(--accent); }
+a:where(:not(.nav-link, .navbar-brand)):hover { color: var(--accent-dark); }
 
 /* Navbar: coral on hover and on the current page */
 .navbar .nav-link:hover,
